@@ -1,0 +1,2 @@
+This page describes the training procedure for the goldilocks top tagger.  
+Follow these instructions to replicate the training procedure for any myriad of reasons (different physics objects, definitions, working points, samples, etc.).
