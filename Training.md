@@ -59,8 +59,8 @@ Class     | About
 configuration  | Class that contains all information for organization.  Multiple functions that return basic information as well
 Event          | Class that contains all of the information from the event -> loads information from TTree and re-organizes information into structs & functions, calculates weights, etc.
 eventSelection | Class to apply custom event selection (defined by user)
-histogrammer*  | Class for generating histograms (interface between TH1/TH2 and CyMiniAna)
-tools          | Collection of functions for doing simple tasks common to different aspects of CyMiniAna
+histogrammer*  | Class for generating histograms (interface between TH1/TH2 and Goldilocks)
+tools          | Collection of functions for doing simple tasks common to different aspects of Goldilocks
 truthMatching  | Class for determining the matching between truth and reconstructed objects
 
 
