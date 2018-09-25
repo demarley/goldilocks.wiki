@@ -62,7 +62,6 @@ eventSelection | Class to apply custom event selection (defined by user)
 histogrammer*  | Class for generating histograms (interface between TH1/TH2 and CyMiniAna)
 tools          | Collection of functions for doing simple tasks common to different aspects of CyMiniAna
 truthMatching  | Class for determining the matching between truth and reconstructed objects
-deepLearning   | Class for calculating features and performing inference
 
 
 #### Machine learning:
