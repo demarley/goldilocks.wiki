@@ -79,14 +79,18 @@ Class     | About
 ttbarReco | General reconstruction of the AK8+AK4 system + quality criteria
 
 If you add directories to the framework, ensure they will be compiled by checking `BuildFile.xml` and `bin/BuildFile.xml`.  
-If there are issues, it may be necessary to clean the directory and re-compile everything: `scram b clean`
+If there are issues, it may be necessary to clean the directory and re-compile everything: 
+```
+scram b clean
+scram b -j8
+```
 
-It is also possible to submit batch jobs using the script `python/submitBatchJobs.py` with the text file `batch.txt`.  For more information, please see the wiki page for batch jobs.
+It is also possible to submit batch jobs using the script `python/submitBatchJobs.py` with the text file `batch.txt`.  For more information, please see the [wiki page](https://github.com/demarley/goldilocks/wiki/Batch-Job-Submission) for batch jobs.
 
 
 ## Training
 
-The actual training of the NN is performed in a python environment outside of CMSSW using the pacakges Asimov + HEP Plotter.   
+The actual training of the NN is performed in a python environment outside of CMSSW using the packages Asimov + HEP Plotter.   
 The uproot package loads information from the ROOT file, prepared in the previous step,
 into a Pandas dataframe that is then easily used in the framework.
 
@@ -96,7 +100,13 @@ Scripts | Description
 `python/plotlabels.py` | Labels (colors and binning) for samples and variables
 
 
-The relevant Asimov classes are called to perform all the training and plot making (Asimov works as an interface between HEP data and Keras).
+The relevant Asimov classes are called to perform all the training and plot making (Asimov works as an interface between HEP data and Keras) using the `python/runAsimov.py` running macro.  
+This script loads the configuration file, an example is `config/goldilocks.txt` 
+[here](https://github.com/demarley/goldilocks/blob/master/config/goldilocks.txt).
+The options are passed to Asimov to set the network architecture and access specific features from the dataframe.  Additionally, there is an option to apply a selection to the dataframe using the `slices` option defined 
+[here](https://github.com/demarley/goldilocks/blob/master/python/runAsimov.py#L109-L110) in the running script
+and [here](https://github.com/demarley/asimov/blob/master/python/foundation.py#L168) in the Asimov class.
+In the current setup, only AK4 jets with positive values for `DeepCSV` values.
 
 # Questions or Comments
 
