@@ -103,7 +103,10 @@ Scripts | Description
 The relevant Asimov classes are called to perform all the training and plot making (Asimov works as an interface between HEP data and Keras) using the `python/runAsimov.py` running macro.  
 This script loads the configuration file, an example is `config/goldilocks.txt` 
 [here](https://github.com/demarley/goldilocks/blob/master/config/goldilocks.txt).
-The options are passed to Asimov to set the network architecture and access specific features from the dataframe.  Additionally, there is an option to apply a selection to the dataframe using the `slices` option defined 
+The options are passed to Asimov to set the network architecture and access specific features from the dataframe.  
+_The features listed in the configuration file should match branches in the root input file(s)._
+
+Additionally, there is an option to apply a selection to the dataframe using the `slices` option defined 
 [here](https://github.com/demarley/goldilocks/blob/master/python/runAsimov.py#L109-L110) in the running script
 and [here](https://github.com/demarley/asimov/blob/master/python/foundation.py#L168) in the Asimov class.
 In the current setup, only AK4 jets with positive values for `DeepCSV` values.
